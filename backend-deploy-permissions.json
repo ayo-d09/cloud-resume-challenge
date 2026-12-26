@@ -41,7 +41,11 @@
         "apigateway:PATCH",
         "apigateway:DELETE"
       ],
-      "Resource": "arn:aws:apigateway:us-east-1::/apis*"
+      "Resource": [
+        "arn:aws:apigateway:us-east-1::/apis*",
+        "arn:aws:apigateway:us-east-1::/restapis*",
+        "arn:aws:apigateway:us-east-1::/tags/*"
+      ]
     },
     {
       "Effect": "Allow",
@@ -60,7 +64,10 @@
         "iam:TagRole",
         "iam:UntagRole"
       ],
-      "Resource": "arn:aws:iam::243768737939:role/visitor-counter-lambda"
+      "Resource": [
+        "arn:aws:iam::243768737939:role/visitor-counter-lambda",
+        "arn:aws:iam::243768737939:role/visitor-counter-apigw"
+      ]
     }
   ]
 }
