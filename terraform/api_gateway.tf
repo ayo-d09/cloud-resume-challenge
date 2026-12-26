@@ -303,6 +303,20 @@ resource "aws_api_gateway_stage" "portfolio" {
   description   = "Production stage"
 }
 
+resource "aws_api_gateway_method_settings" "portfolio" {
+  rest_api_id = aws_api_gateway_rest_api.portfolio.id
+  stage_name  = aws_api_gateway_stage.portfolio.stage_name
+  method_path = "*/*"
+
+  settings {
+    metrics_enabled        = true
+    logging_level          = "OFF"
+    data_trace_enabled     = false
+    throttling_burst_limit = 20
+    throttling_rate_limit  = 10
+  }
+}
+
 output "api_endpoint" {
   value = "https://${aws_api_gateway_rest_api.portfolio.id}.execute-api.${var.region}.amazonaws.com/${aws_api_gateway_stage.portfolio.stage_name}"
 }

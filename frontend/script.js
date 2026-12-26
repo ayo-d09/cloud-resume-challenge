@@ -125,7 +125,12 @@
   }
 
   function parseContributionsHtml(html) {
-    var doc = new DOMParser().parseFromString(html, "text/html");
+    // GitHub's fragment contains inline styles that are irrelevant to parsing
+    // and would trip the page's Content Security Policy inside DOMParser.
+    var sanitized = String(html)
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "")
+      .replace(/\sstyle\s*=\s*("[^"]*"|'[^']*')/gi, "");
+    var doc = new DOMParser().parseFromString(sanitized, "text/html");
     var tooltips = {};
 
     Array.prototype.forEach.call(doc.querySelectorAll("tool-tip[for]"), function (tooltip) {
@@ -172,11 +177,6 @@
     if (!cells.length) {
       throw new Error("No contribution data returned");
     }
-
-    var columns = Math.ceil(cells.length / 7);
-    var template = "repeat(" + columns + ", minmax(0, 1fr))";
-    contribGrid.style.gridTemplateColumns = template;
-    contribMonths.style.gridTemplateColumns = template;
 
     var cellFragment = document.createDocumentFragment();
     var monthFragment = document.createDocumentFragment();
